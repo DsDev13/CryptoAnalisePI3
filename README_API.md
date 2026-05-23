@@ -26,6 +26,22 @@ pip install -r requirements.txt
 uvicorn api:app --reload --host 0.0.0.0 --port 8000
 ```
 
+Testando localmente com Flutter:
+
+- Android Emulator: `http://10.0.2.2:8000`
+- iOS Simulator / Flutter Desktop: `http://127.0.0.1:8000`
+- Aparelho físico: use o IP da máquina na mesma rede, por exemplo `http://192.168.0.100:8000`
+
+URLs úteis para o app:
+
+- `GET /price?coins=bitcoin` — cotação atual de 1 ou mais moedas
+- `GET /price?coins=bitcoin,ethereum` — cotação atual de várias moedas
+- `GET /history/bitcoin?days=1` — histórico recente / último preço
+- `GET /chart/bitcoin?type=dashboard&days=90` — gráfico PNG direto (dashboard, fear_greed, comparative, correlation)
+- `GET /report/bitcoin?days=90` — inicia geração de relatório em PDF e retorna job_id + URLs de status/download
+- `GET /report/status/{job_id}` — consulta o status do PDF
+- `GET /report/download/{job_id}` — baixa o PDF quando estiver pronto
+
 Exemplo de uso:
 
 ```bash

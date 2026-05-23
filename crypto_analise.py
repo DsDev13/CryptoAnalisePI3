@@ -978,6 +978,7 @@ def exportar_relatorio_pdf(
     resultado: dict,
     estatisticas: dict,
     imagens: list,
+    output_path: Optional[str] = None,
 ) -> str:
     """
     Gera relatório em PDF com análise completa.
@@ -997,7 +998,11 @@ def exportar_relatorio_pdf(
         print("  ⚠  reportlab não instalado. Execute: pip install reportlab")
         return ""
 
-    nome = f"relatorio_{simbolo.lower()}_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf"
+    nome = output_path or f"relatorio_{simbolo.lower()}_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf"
+    if output_path:
+        output_dir = os.path.dirname(output_path)
+        if output_dir:
+            os.makedirs(output_dir, exist_ok=True)
     doc  = SimpleDocTemplate(nome, pagesize=A4,
                               topMargin=2*cm, bottomMargin=2*cm,
                               leftMargin=2*cm, rightMargin=2*cm)
